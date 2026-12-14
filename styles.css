@@ -727,6 +727,316 @@ code {
   outline-offset: 2px;
 }
 
+
+/* ===========================
+   Projects lock (home page)
+   =========================== */
+.projects-lock {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 32px;
+  background: linear-gradient(180deg, #ffffff 0%, #fbf9ff 100%);
+}
+
+.projects-lock-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-soft);
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.projects-lock-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.projects-lock-content h3 {
+  font-size: 1.5rem;
+  color: #271d3a;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+.projects-lock-content p {
+  color: var(--text-muted);
+  line-height: 1.75;
+  max-width: 680px;
+}
+
+.projects-lock-actions {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px 20px;
+  flex-wrap: wrap;
+}
+
+.projects-lock-note {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.projects-lock-note strong {
+  color: var(--text);
+}
+
+/* ===========================
+   Login page
+   =========================== */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-main {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 40px 0 32px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  width: min(100%, 520px);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 36px;
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.login-card h1 {
+  margin-top: 12px;
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #1f1630;
+}
+
+.login-lead {
+  margin-top: 12px;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+.login-demo {
+  margin-top: 22px;
+  padding: 14px 16px;
+  background: #f7f3ff;
+  border: 1px solid #e6dcfb;
+  border-radius: 14px;
+  color: #4e3d6f;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.login-demo-label {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.login-demo p {
+  margin: 0;
+}
+
+.login-form {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #2b2140;
+}
+
+.field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.field input {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid #d8cfee;
+  border-radius: 12px;
+  transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+}
+
+.field input::placeholder {
+  color: #8a809a;
+}
+
+.field input:hover {
+  border-color: #beaee3;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: #9a7eea;
+  box-shadow: 0 0 0 4px rgba(109, 79, 194, 0.12);
+}
+
+.toggle-password {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--primary);
+  padding: 4px 0;
+  white-space: nowrap;
+}
+
+.toggle-password:hover {
+  color: var(--primary-dark);
+}
+
+.form-message {
+  min-height: 1.2em;
+  margin: -2px 0 2px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.form-message:empty {
+  min-height: 0;
+  margin: 0;
+}
+
+.form-message-error {
+  color: #b0465d;
+}
+
+.form-message-success {
+  color: #5b3ea8;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.login-footnote {
+  margin-top: 18px;
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: #6f6583;
+  text-align: center;
+}
+
+.header-back {
+  padding: 10px 18px;
+  white-space: nowrap;
+}
+
+.login-footer {
+  margin-top: auto;
+}
+
+/* ===========================
+   Projects page
+   =========================== */
+.projects-hero {
+  padding-bottom: 20px;
+}
+
+.page-title {
+  margin-top: 16px;
+  font-size: clamp(2.1rem, 6vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #1f1630;
+}
+
+.projects-lead {
+  max-width: 760px;
+}
+
+.projects-section {
+  padding-top: 24px;
+}
+
+.projects-grid-page .project-card {
+  min-height: 100%;
+}
+
+.project-links {
+  margin-top: 22px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-small {
+  padding: 11px 18px;
+  font-size: 0.9rem;
+}
+
+.btn-on-dark {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.btn-on-dark:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+.nav-logout {
+  margin-left: 8px;
+  padding: 10px 16px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #6d4fc2;
+  background: #f6f2fb;
+  border: 1px solid #e2dced;
+  border-radius: 10px;
+  transition: all var(--transition);
+}
+
+.nav-logout:hover {
+  background: #efe8fb;
+  border-color: #d4c9e8;
+  color: #563ba3;
+}
+
+.site-nav a.active {
+  color: var(--primary);
+  background: #f6f2fb;
+  font-weight: 600;
+}
 /* ===========================
    Responsive
    =========================== */
@@ -836,6 +1146,35 @@ code {
     grid-template-columns: 1fr;
   }
 
+  .projects-lock {
+    flex-direction: column;
+    padding: 24px;
+  }
+
+  .projects-lock-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .projects-lock-actions .btn {
+    width: 100%;
+  }
+
+  .login-main {
+    width: min(1120px, calc(100% - 40px));
+    padding: 24px 0;
+    align-items: flex-start;
+  }
+
+  .login-card {
+    padding: 28px 22px;
+  }
+
+  .header-back {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+
   .contact-card {
     padding: 28px 22px;
     border-radius: 22px;
@@ -909,6 +1248,23 @@ code {
 
   .contact-card {
     padding: 24px 18px;
+  }
+
+  .login-main {
+    width: min(1120px, calc(100% - 32px));
+  }
+
+  .login-card {
+    padding: 24px 18px;
+    border-radius: 22px;
+  }
+
+  .projects-lock {
+    padding: 20px;
+  }
+
+  .field-label-row {
+    flex-wrap: wrap;
   }
 }
 

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Projects by Khalwawi Moemen.">
+  <title>Projects | Khalwawi Moemen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Simple front-end gate: redirect to login if not "logged in"
+    if (sessionStorage.getItem('km_projects_auth') !== 'true') {
+      window.location.replace('login.html');
+    }
+  </script>
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Go to homepage">
+      <span class="brand-mark">KM</span>
+      <span class="brand-name">Khalwawi Moemen</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="projects.html" class="active">Projects</a>
+      <button type="button" class="nav-logout" id="logoutBtn">Log out</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section projects-hero">
+      <p class="eyebrow">My work</p>
+      <h1 class="page-title">My <span class="highlight">Projects</span></h1>
+      <p class="hero-lead projects-lead">
+        Welcome to my projects page. Here you'll find what I've built so far and what I'm working on next.
+        This page will grow as I create more.
+      </p>
+    </section>
+
+    <section class="section projects-section">
+      <div class="projects-grid projects-grid-page">
+        <article class="card project-card project-featured">
+          <p class="project-tag">Featured project</p>
+          <h3>Personal Website</h3>
+          <p>
+            My personal website built to introduce who I am, show my skills, and share my projects.
+            It features a modern purple theme, responsive layout, and a simple projects login page.
+          </p>
+          <ul class="project-meta">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Responsive</li>
+          </ul>
+          <div class="project-links">
+            <a class="btn btn-secondary btn-small" href="index.html">Open Website</a>
+          </div>
+        </article>
+
+        <article class="card project-card">
+          <p class="project-tag">Coming soon</p>
+          <h3>Next Web Project</h3>
+          <p>
+            A new project where I'll practice more advanced layouts, interactions, and cleaner code.
+            Details will be added here once it's ready.
+          </p>
+          <ul class="project-meta">
+            <li>Planning</li>
+            <li>Learning</li>
+            <li>Building</li>
+          </ul>
+        </article>
+
+        <article class="card project-card">
+          <p class="project-tag">Coming soon</p>
+          <h3>Mini Project Collection</h3>
+          <p>
+            A collection of small web experiments to improve my UI design, JavaScript skills,
+            and problem-solving.
+          </p>
+          <ul class="project-meta">
+            <li>UI</li>
+            <li>Code</li>
+            <li>Practice</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section contact-section">
+      <div class="contact-card">
+        <div>
+          <p class="eyebrow">What's next</p>
+          <h2>More projects are on the way.</h2>
+          <p class="section-lead">
+            I'm continuing to learn and build. Check back soon for new projects and updates.
+          </p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="index.html#contact">Contact Me</a>
+          <a class="btn btn-secondary btn-on-dark" href="index.html">Back to Home</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Khalwawi Moemen. All rights reserved.</p>
+    <a class="back-to-top" href="index.html">Home</a>
+  </footer>
+
+  <script>
+    // Mobile navigation toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const siteNav = document.getElementById('siteNav');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = siteNav.classList.toggle('open');
+      menuToggle.classList.toggle('open', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    });
+
+    // Close mobile menu when a nav link is clicked
+    siteNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        siteNav.classList.remove('open');
+        menuToggle.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open menu');
+      });
+    });
+
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      sessionStorage.removeItem('km_projects_auth');
+      window.location.href = 'login.html';
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

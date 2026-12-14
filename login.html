@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Log in to view Khalwawi Moemen's projects.">
+  <title>Login | Khalwawi Moemen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+  <div class="page-bg" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Go to homepage">
+      <span class="brand-mark">KM</span>
+      <span class="brand-name">Khalwawi Moemen</span>
+    </a>
+    <a class="btn btn-secondary header-back" href="index.html">Back to Home</a>
+  </header>
+
+  <main class="login-main">
+    <section class="login-card" aria-labelledby="login-title">
+      <p class="eyebrow">Private access</p>
+      <h1 id="login-title">Log in to view projects</h1>
+      <p class="login-lead">Enter your details to access my projects page.</p>
+
+      <div class="login-demo" role="note">
+        <span class="login-demo-label">Demo login</span>
+        <p><strong>Username:</strong> moemen &nbsp; <strong>Password:</strong> 1234</p>
+      </div>
+
+      <form id="loginForm" class="login-form" novalidate>
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" autocomplete="username" placeholder="Enter your username" required>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="password">Password</label>
+            <button type="button" class="toggle-password" id="togglePassword" aria-controls="password" aria-pressed="false">Show</button>
+          </div>
+          <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+        </div>
+
+        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+
+        <button type="submit" class="btn btn-primary btn-full">Log In</button>
+      </form>
+
+      <p class="login-footnote">This is a simple demo login for a static website (front-end only).</p>
+    </section>
+  </main>
+
+  <footer class="site-footer login-footer">
+    <p>&copy; <span id="year"></span> Khalwawi Moemen. All rights reserved.</p>
+    <a class="back-to-top" href="index.html">Home</a>
+  </footer>
+
+  <script>
+    // Demo credentials (front-end only)
+    const DEMO_USER = 'moemen';
+    const DEMO_PASS = '1234';
+    const AUTH_KEY = 'km_projects_auth';
+
+    // If already logged in, go straight to projects
+    if (sessionStorage.getItem(AUTH_KEY) === 'true') {
+      window.location.replace('projects.html');
+    }
+
+    const form = document.getElementById('loginForm');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const message = document.getElementById('formMessage');
+    const togglePassword = document.getElementById('togglePassword');
+
+    togglePassword.addEventListener('click', () => {
+      const isHidden = passwordInput.type === 'password';
+      passwordInput.type = isHidden ? 'text' : 'password';
+      togglePassword.textContent = isHidden ? 'Hide' : 'Show';
+      togglePassword.setAttribute('aria-pressed', String(isHidden));
+    });
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = 'form-message ' + (type ? 'form-message-' + type : '');
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!username || !password) {
+        showMessage('Please enter both your username and password.', 'error');
+        return;
+      }
+
+      if (username.toLowerCase() === DEMO_USER && password === DEMO_PASS) {
+        sessionStorage.setItem(AUTH_KEY, 'true');
+        showMessage('Login successful. Redirecting to projects...', 'success');
+        setTimeout(() => {
+          window.location.href = 'projects.html';
+        }, 500);
+      } else {
+        showMessage('Incorrect username or password. Try the demo login shown above.', 'error');
+        passwordInput.focus();
+      }
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
