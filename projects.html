@@ -8,12 +8,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#6d4fc2">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <script src="auth.js"></script>
   <script>
-    // Simple front-end gate: redirect to login if not "logged in"
-    if (sessionStorage.getItem('km_projects_auth') !== 'true') {
-      window.location.replace('login.html');
-    }
+    // Redirect to sign in if there is no active session
+    (function () {
+      const session = window.KMAuth && window.KMAuth.getSession();
+      if (!session) {
+        window.location.replace('login.html?next=' + encodeURIComponent('projects.html'));
+      } else {
+        window.__kmSession = session;
+      }
+    })();
   </script>
 </head>
 <body>
@@ -35,7 +43,10 @@
       <a href="index.html#about">About</a>
       <a href="index.html#skills">Skills</a>
       <a href="projects.html" class="active">Projects</a>
-      <button type="button" class="nav-logout" id="logoutBtn">Log out</button>
+      <div class="nav-user">
+        <span class="nav-user-label" id="navUserLabel" aria-live="polite"></span>
+        <button type="button" class="nav-logout" id="logoutBtn">Log out</button>
+      </div>
     </nav>
   </header>
 
@@ -43,9 +54,8 @@
     <section class="section projects-hero">
       <p class="eyebrow">My work</p>
       <h1 class="page-title">My <span class="highlight">Projects</span></h1>
-      <p class="hero-lead projects-lead">
+      <p class="hero-lead projects-lead" id="projectsWelcome">
         Welcome to my projects page. Here you'll find what I've built so far and what I'm working on next.
-        This page will grow as I create more.
       </p>
     </section>
 
@@ -56,7 +66,7 @@
           <h3>Personal Website</h3>
           <p>
             My personal website built to introduce who I am, show my skills, and share my projects.
-            It features a modern purple theme, responsive layout, and a simple projects login page.
+            It includes a modern purple theme, responsive design, and a sign-in flow to access projects.
           </p>
           <ul class="project-meta">
             <li>HTML</li>
@@ -143,9 +153,21 @@
       });
     });
 
+    // Session UI
+    const session = window.__kmSession || (window.KMAuth && window.KMAuth.getSession());
+    if (session) {
+      const name = session.name || session.username || 'there';
+      const label = document.getElementById('navUserLabel');
+      if (label) label.textContent = 'Hi, ' + name.split(' ')[0];
+      const welcome = document.getElementById('projectsWelcome');
+      if (welcome) {
+        welcome.textContent = 'Welcome back, ' + name.split(' ')[0] + '. Here are the projects I\'ve built so far and what I\'m working on next.';
+      }
+    }
+
     // Logout
     document.getElementById('logoutBtn').addEventListener('click', () => {
-      sessionStorage.removeItem('km_projects_auth');
+      window.KMAuth.clearSession();
       window.location.href = 'login.html';
     });
 

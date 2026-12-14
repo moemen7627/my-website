@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Create an account to view Khalwawi Moemen's projects.">
+  <title>Create Account | Khalwawi Moemen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#6d4fc2">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+  <div class="page-bg" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Go to homepage">
+      <span class="brand-mark">KM</span>
+      <span class="brand-name">Khalwawi Moemen</span>
+    </a>
+    <a class="btn btn-secondary header-back" href="login.html">Back to Sign In</a>
+  </header>
+
+  <main class="login-main">
+    <section class="login-card" aria-labelledby="register-title">
+      <p class="eyebrow">Create account</p>
+      <h1 id="register-title">Create your account</h1>
+      <p class="login-lead">Make an account to access the projects page. Your account is saved on this device for this demo site.</p>
+
+      <form id="registerForm" class="login-form" novalidate>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" autocomplete="username" placeholder="Choose a username" required>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="password">Password</label>
+            <button type="button" class="toggle-password" id="togglePassword" aria-controls="password" aria-pressed="false">Show</button>
+          </div>
+          <input type="password" id="password" name="password" autocomplete="new-password" placeholder="Create a password" required>
+          <p class="field-hint">At least 8 characters, including a letter and a number.</p>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">Confirm password</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" placeholder="Repeat your password" required>
+        </div>
+
+        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+
+        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">Create Account</button>
+      </form>
+
+      <p class="auth-alt">Already have an account? <a class="form-link" href="login.html" id="signInLink">Sign in</a></p>
+      <p class="login-footnote">Demo note: no real server is used. This is a front-end-only account system.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer login-footer">
+    <p>&copy; <span id="year"></span> Khalwawi Moemen. All rights reserved.</p>
+    <a class="back-to-top" href="index.html">Home</a>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script>
+    const form = document.getElementById('registerForm');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirmPassword');
+    const message = document.getElementById('formMessage');
+    const submitBtn = document.getElementById('submitBtn');
+    const togglePassword = document.getElementById('togglePassword');
+
+    const params = new URLSearchParams(window.location.search);
+    const nextPage = window.KMAuth.getSafeNext(params.get('next'));
+    document.getElementById('signInLink').href = 'login.html?next=' + encodeURIComponent(nextPage);
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = 'form-message ' + (type ? 'form-message-' + type : '');
+    }
+
+    function setLoading(loading) {
+      submitBtn.disabled = loading;
+      submitBtn.textContent = loading ? 'Creating account...' : 'Create Account';
+      form.classList.toggle('is-loading', loading);
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function isValidUsername(username) {
+      return /^[a-zA-Z0-9_]{3,20}$/.test(username);
+    }
+
+    function passwordIssues(password) {
+      const issues = [];
+      if (password.length < 8) issues.push('at least 8 characters');
+      if (!/[A-Za-z]/.test(password)) issues.push('a letter');
+      if (!/\d/.test(password)) issues.push('a number');
+      return issues;
+    }
+
+    togglePassword.addEventListener('click', () => {
+      const isHidden = passwordInput.type === 'password';
+      passwordInput.type = isHidden ? 'text' : 'password';
+      togglePassword.textContent = isHidden ? 'Hide' : 'Show';
+      togglePassword.setAttribute('aria-pressed', String(isHidden));
+    });
+
+    (async function init() {
+      await window.KMAuth.ensureDefaultUser();
+      const session = window.KMAuth.getSession();
+      if (session) {
+        window.location.replace(nextPage);
+      }
+    })();
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+      const confirmPassword = confirmPasswordInput.value;
+
+      if (!name || !email || !username || !password || !confirmPassword) {
+        showMessage('Please fill in all fields.', 'error');
+        return;
+      }
+      if (name.length < 2) {
+        showMessage('Please enter your full name.', 'error');
+        nameInput.focus();
+        return;
+      }
+      if (!isValidEmail(email)) {
+        showMessage('Please enter a valid email address.', 'error');
+        emailInput.focus();
+        return;
+      }
+      if (!isValidUsername(username)) {
+        showMessage('Username must be 3-20 characters and use only letters, numbers, or underscores.', 'error');
+        usernameInput.focus();
+        return;
+      }
+      const issues = passwordIssues(password);
+      if (issues.length) {
+        showMessage('Password needs ' + issues.join(', ') + '.', 'error');
+        passwordInput.focus();
+        return;
+      }
+      if (password !== confirmPassword) {
+        showMessage('Passwords do not match.', 'error');
+        confirmPasswordInput.focus();
+        return;
+      }
+
+      setLoading(true);
+      showMessage('', '');
+      await new Promise((r) => setTimeout(r, 500));
+
+      const result = await window.KMAuth.registerUser({ name, email, username, password });
+      if (result.ok) {
+        showMessage('Account created. Redirecting to sign in...', 'success');
+        setTimeout(() => {
+          window.location.href = 'login.html?registered=1&next=' + encodeURIComponent(nextPage);
+        }, 700);
+      } else {
+        showMessage(result.message, 'error');
+        setLoading(false);
+      }
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
