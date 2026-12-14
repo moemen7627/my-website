@@ -13,20 +13,19 @@
 .
 ├── .git/
 ├── CONTEXT.md
-├── index.html      # Main site page (new version)
+├── index.html      # Main site page
 ├── styles.css      # Site styles
 └── moemen.html     # Legacy page (redirects to index.html)
 ```
 
 ## Key Files
-- `index.html` — Main website page.
-  - Sections: hero/accueil, à propos, compétences, projets, contact, footer
+- `index.html` — Main website page (English).
+  - Sections: Home, About, Skills, Projects, Contact, Footer
   - Responsive navigation with mobile menu toggle
-  - French-language content
   - Uses Google Fonts (Inter) and a separate stylesheet
 - `styles.css` — Visual design and responsive layout.
   - Teal/white modern theme with cards, gradients, and soft shadows
-  - Responsive breakpoints for tablet/mobile
+  - Responsive breakpoints for desktop/tablet/mobile
   - Accessible focus styles and reduced-motion support
 - `moemen.html` — Legacy entry point kept for compatibility; redirects to `index.html`.
 

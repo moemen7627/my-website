@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Site officiel de Khalwawi Moemen - portfolio personnel, projets et contact.">
-  <title>Khalwawi Moemen | Site Officiel</title>
+  <meta name="description" content="Official personal website of Khalwawi Moemen. Learn more about me, my skills, and the projects I'm building.">
+  <title>Khalwawi Moemen | Personal Website</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,37 +17,37 @@
   </div>
 
   <header class="site-header">
-    <a class="brand" href="#accueil" aria-label="Retour à l'accueil">
+    <a class="brand" href="#home" aria-label="Go to homepage">
       <span class="brand-mark">KM</span>
       <span class="brand-name">Khalwawi Moemen</span>
     </a>
-    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Ouvrir le menu">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
       <span></span><span></span><span></span>
     </button>
-    <nav class="site-nav" id="siteNav">
-      <a href="#accueil">Accueil</a>
-      <a href="#apropos">À propos</a>
-      <a href="#competences">Compétences</a>
-      <a href="#projets">Projets</a>
+    <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
       <a href="#contact" class="nav-cta">Contact</a>
     </nav>
   </header>
 
-  <main id="accueil">
+  <main id="home">
     <section class="hero section">
-      <p class="eyebrow">Bienvenue sur mon espace personnel</p>
+      <p class="eyebrow">Welcome to my personal space</p>
       <h1>
-        Bonjour, je suis
+        Hi, I'm
         <span class="highlight">Khalwawi Moemen</span>.
       </h1>
       <p class="hero-lead">
-        Passionné par le web et la création numérique, je construis des expériences simples,
-        modernes et utiles. Ce site présente qui je suis, ce que j'apprends et les projets
-        que je développe.
+        I'm passionate about the web and digital creation. I build simple, modern, and useful
+        experiences while learning and growing every day. This website is where I share who I am,
+        what I'm learning, and the projects I'm working on.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#projets">Voir mes projets</a>
-        <a class="btn btn-secondary" href="#contact">Me contacter</a>
+        <a class="btn btn-primary" href="#projects">View My Projects</a>
+        <a class="btn btn-secondary" href="#contact">Get in Touch</a>
       </div>
       <div class="hero-stats">
         <div class="stat-card">
@@ -56,22 +56,22 @@
         </div>
         <div class="stat-card">
           <span class="stat-value">Web</span>
-          <span class="stat-label">Passion principale</span>
+          <span class="stat-label">Main passion</span>
         </div>
         <div class="stat-card">
           <span class="stat-value">2026</span>
-          <span class="stat-label">En évolution constante</span>
+          <span class="stat-label">Always learning</span>
         </div>
       </div>
     </section>
 
-    <section class="section" id="apropos">
+    <section class="section" id="about">
       <div class="section-heading">
-        <p class="eyebrow">À propos</p>
-        <h2>Un site personnel, une base pour grandir.</h2>
+        <p class="eyebrow">About</p>
+        <h2>A personal website built to grow with me.</h2>
         <p class="section-lead">
-          Ce site est mon point de départ sur le web. Il évoluera au fil de mes apprentissages,
-          de mes idées et de mes réalisations.
+          This site is my starting point on the web. As I learn new skills and build new ideas,
+          it will evolve into a bigger showcase of my work and progress.
         </p>
       </div>
       <div class="about-grid">
@@ -82,8 +82,8 @@
               <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
             </svg>
           </div>
-          <h3>Créatif</h3>
-          <p>J'aime imaginer des interfaces claires, agréables et accessibles pour tout le monde.</p>
+          <h3>Creative</h3>
+          <p>I enjoy designing clean, friendly interfaces that feel simple and easy to use.</p>
         </article>
         <article class="card about-card">
           <div class="card-icon" aria-hidden="true">
@@ -93,8 +93,8 @@
               <line x1="14" y1="4" x2="10" y2="20"/>
             </svg>
           </div>
-          <h3>Curieux</h3>
-          <p>J'apprends continuellement de nouvelles technologies pour améliorer mes projets web.</p>
+          <h3>Curious</h3>
+          <p>I'm always exploring new web technologies and improving the way I build projects.</p>
         </article>
         <article class="card about-card">
           <div class="card-icon" aria-hidden="true">
@@ -102,67 +102,67 @@
               <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
             </svg>
           </div>
-          <h3>Déterminé</h3>
-          <p>Chaque projet est une occasion de progresser, de pratiquer et de construire quelque chose de concret.</p>
+          <h3>Dedicated</h3>
+          <p>Every project is a chance to practice, learn, and turn ideas into something real.</p>
         </article>
       </div>
     </section>
 
-    <section class="section section-alt" id="competences">
+    <section class="section section-alt" id="skills">
       <div class="section-heading">
-        <p class="eyebrow">Compétences</p>
-        <h2>Ce que je construis et j'apprends.</h2>
-        <p class="section-lead">Les bases solides qui me permettent de donner vie à mes idées sur le web.</p>
+        <p class="eyebrow">Skills</p>
+        <h2>What I'm learning and building with.</h2>
+        <p class="section-lead">The foundations I'm using to bring my ideas to life on the web.</p>
       </div>
       <div class="skills-grid">
         <div class="skill-item">
           <div class="skill-top">
             <span class="skill-name">HTML</span>
-            <span class="skill-level">Solide</span>
+            <span class="skill-level">Strong foundation</span>
           </div>
           <div class="skill-bar"><span class="skill-fill" style="width: 85%;"></span></div>
-          <p>Structurer des pages web propres et bien organisées.</p>
+          <p>Building clean, well-structured pages with clear and semantic markup.</p>
         </div>
         <div class="skill-item">
           <div class="skill-top">
             <span class="skill-name">CSS</span>
-            <span class="skill-level">En progression</span>
+            <span class="skill-level">Growing</span>
           </div>
           <div class="skill-bar"><span class="skill-fill" style="width: 75%;"></span></div>
-          <p>Créer des designs modernes, responsives et agréables.</p>
+          <p>Creating modern, responsive layouts with a focus on good visual design.</p>
         </div>
         <div class="skill-item">
           <div class="skill-top">
             <span class="skill-name">JavaScript</span>
-            <span class="skill-level">En apprentissage</span>
+            <span class="skill-level">Learning</span>
           </div>
           <div class="skill-bar"><span class="skill-fill" style="width: 55%;"></span></div>
-          <p>Ajouter de l'interactivité et des comportements dynamiques.</p>
+          <p>Adding interactivity and dynamic behavior to make websites more engaging.</p>
         </div>
         <div class="skill-item">
           <div class="skill-top">
-            <span class="skill-name">Créativité</span>
-            <span class="skill-level">Toujours active</span>
+            <span class="skill-name">Creativity</span>
+            <span class="skill-level">Always on</span>
           </div>
           <div class="skill-bar"><span class="skill-fill" style="width: 90%;"></span></div>
-          <p>Transformer une idée simple en une expérience web soignée.</p>
+          <p>Turning simple ideas into polished web experiences with personality.</p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="projets">
+    <section class="section" id="projects">
       <div class="section-heading">
-        <p class="eyebrow">Projets</p>
-        <h2>Mes premières réalisations.</h2>
-        <p class="section-lead">Un espace qui grandira avec de nouveaux projets et expérimentations.</p>
+        <p class="eyebrow">Projects</p>
+        <h2>Things I've built and what's next.</h2>
+        <p class="section-lead">A small start that will grow into a collection of projects and experiments.</p>
       </div>
       <div class="projects-grid">
         <article class="card project-card project-featured">
-          <p class="project-tag">Projet principal</p>
-          <h3>Mon site personnel</h3>
+          <p class="project-tag">Featured project</p>
+          <h3>Personal Website</h3>
           <p>
-            La première version de mon site officiel, conçue pour présenter mon profil
-            et servir de base à mes futurs projets.
+            The first version of my official website, designed to introduce me and serve as
+            a home for my future projects.
           </p>
           <ul class="project-meta">
             <li>HTML</li>
@@ -171,27 +171,27 @@
           </ul>
         </article>
         <article class="card project-card">
-          <p class="project-tag">À venir</p>
-          <h3>Prochain projet web</h3>
+          <p class="project-tag">Coming soon</p>
+          <h3>Next Web Project</h3>
           <p>
-            Un nouvel espace pour expérimenter, apprendre et partager des créations plus ambitieuses.
+            A new project where I'll experiment, learn more, and build something more ambitious.
           </p>
           <ul class="project-meta">
-            <li>Idées</li>
-            <li>Apprentissage</li>
-            <li>Création</li>
+            <li>Ideas</li>
+            <li>Learning</li>
+            <li>Building</li>
           </ul>
         </article>
         <article class="card project-card">
-          <p class="project-tag">À venir</p>
-          <h3>Portfolio étendu</h3>
+          <p class="project-tag">Coming soon</p>
+          <h3>Mini Project Collection</h3>
           <p>
-            Une collection de mini-projets pour pratiquer le design, le code et l'expérience utilisateur.
+            A set of small projects to practice design, code, and user experience.
           </p>
           <ul class="project-meta">
             <li>UI</li>
             <li>Code</li>
-            <li>Expérience</li>
+            <li>Practice</li>
           </ul>
         </article>
       </div>
@@ -201,22 +201,22 @@
       <div class="contact-card">
         <div>
           <p class="eyebrow">Contact</p>
-          <h2>Construisons quelque chose ensemble.</h2>
+          <h2>Let's build something great together.</h2>
           <p class="section-lead">
-            Vous avez une idée, un conseil ou une opportunité ? Je serais ravi d'échanger.
+            Have an idea, some advice, or an opportunity to share? I'd love to hear from you.
           </p>
         </div>
         <div class="contact-actions">
-          <a class="btn btn-primary" href="mailto:moemen.khalwawi@example.com">Envoyer un e-mail</a>
-          <p class="contact-note">Astuce : remplacez cette adresse par votre e-mail réel dans <code>index.html</code>.</p>
+          <a class="btn btn-primary" href="mailto:moemen.khalwawi@example.com">Send an Email</a>
+          <p class="contact-note">Tip: replace this placeholder email with your real address in <code>index.html</code>.</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span id="year"></span> Khalwawi Moemen. Tous droits réservés.</p>
-    <a class="back-to-top" href="#accueil">Retour en haut &uarr;</a>
+    <p>&copy; <span id="year"></span> Khalwawi Moemen. All rights reserved.</p>
+    <a class="back-to-top" href="#home">Back to top &uarr;</a>
   </footer>
 
   <script>
@@ -228,7 +228,7 @@
       const isOpen = siteNav.classList.toggle('open');
       menuToggle.classList.toggle('open', isOpen);
       menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
     });
 
     // Close mobile menu when a nav link is clicked
@@ -237,7 +237,7 @@
         siteNav.classList.remove('open');
         menuToggle.classList.remove('open');
         menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Ouvrir le menu');
+        menuToggle.setAttribute('aria-label', 'Open menu');
       });
     });
 
