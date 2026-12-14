@@ -24,7 +24,7 @@
   - Responsive navigation with mobile menu toggle
   - Uses Google Fonts (Inter) and a separate stylesheet
 - `styles.css` — Visual design and responsive layout.
-  - Teal/white modern theme with cards, gradients, and soft shadows
+  - Purple/white modern theme with cards, gradients, and soft shadows
   - Responsive breakpoints for desktop/tablet/mobile
   - Accessible focus styles and reduced-motion support
 - `moemen.html` — Legacy entry point kept for compatibility; redirects to `index.html`.
