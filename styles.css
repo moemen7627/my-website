@@ -685,6 +685,30 @@ code {
   color: #fff;
 }
 
+.contact-points {
+  margin-top: 20px;
+  display: grid;
+  gap: 8px;
+  color: #eadffd;
+  font-size: 0.95rem;
+}
+
+.contact-point-label {
+  color: #ffffff;
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+.contact-link {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-link:hover {
+  color: #f4efff;
+}
+
 /* ===========================
    Footer
    =========================== */
@@ -700,6 +724,13 @@ code {
   flex-wrap: wrap;
   color: var(--text-muted);
   font-size: 0.92rem;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 .back-to-top {
